@@ -1,0 +1,1173 @@
+==============================app.jsx==========================
+
+import React from "react";
+import "./App.css";
+
+function App() {
+
+  // ===============================
+  // VISION & MISSION DATA
+  // ===============================
+
+  const visionMission = [
+    {
+      id: 1,
+      icon: "👁",
+      title: "Our Vision",
+      description:
+        "To become a trusted healthcare partner by providing accessible, modern and compassionate medical care for every patient."
+    },
+    {
+      id: 2,
+      icon: "🎯",
+      title: "Our Mission",
+      description:
+        "Our mission is to deliver quality healthcare through experienced professionals, modern facilities and patient-focused services."
+    }
+  ];
+
+
+  // ===============================
+  // TESTIMONIAL DATA
+  // ===============================
+
+  const testimonials = [
+    {
+      id: 1,
+      name: "Ananya Sharma",
+      role: "Patient",
+      initials: "AS",
+      message:
+        "The staff were very friendly and professional. My consultation was smooth and I received excellent guidance from the medical team."
+    },
+    {
+      id: 2,
+      name: "Rahul Kumar",
+      role: "Patient",
+      initials: "RK",
+      message:
+        "Royz Medical provides a comfortable environment and excellent healthcare service. I would definitely recommend their services to my family."
+    }
+  ];
+
+
+  return (
+    <div className="page">
+
+      {/* ================= HEADER ================= */}
+
+      <header className="header">
+
+        <div className="logo">
+
+          <span className="logo-icon">
+            +
+          </span>
+
+          <div>
+            <h2>Royz Medical</h2>
+            <p>Care • Health • Life</p>
+          </div>
+
+        </div>
+
+
+        <nav className="navigation">
+
+          <a href="#home">Home</a>
+
+          <a href="#about">About</a>
+
+          <a href="#services">Services</a>
+
+          <a href="#testimonial">
+            Testimonials
+          </a>
+
+          <a href="#contact">
+            Contact
+          </a>
+
+        </nav>
+
+
+        <button className="appointment-btn">
+          Book Appointment
+        </button>
+
+      </header>
+
+
+      {/* ================= HERO ================= */}
+
+      <section className="hero" id="home">
+
+        <div className="hero-content">
+
+          <span className="small-title">
+            Welcome to Royz Medical
+          </span>
+
+          <h1>
+            Your Health,
+            <br />
+            Our Priority
+          </h1>
+
+          <p>
+            Providing quality healthcare services with
+            compassion, technology and experienced medical
+            professionals.
+          </p>
+
+          <div className="hero-buttons">
+
+            <button className="primary-btn">
+              Our Services
+            </button>
+
+            <button className="secondary-btn">
+              Contact Us
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ================= ABOUT ================= */}
+
+      <section className="about" id="about">
+
+        <div className="section-heading">
+
+          <span>
+            ABOUT ROYZ MEDICAL
+          </span>
+
+          <h2>
+            Caring for You and Your Family
+          </h2>
+
+          <p>
+            Royz Medical is committed to providing reliable,
+            affordable and patient-focused healthcare services.
+          </p>
+
+        </div>
+
+
+        {/* DYNAMIC VISION & MISSION */}
+
+        <div className="vision-mission">
+
+          {visionMission.map((item) => (
+
+            <div
+              className="about-card"
+              key={item.id}
+            >
+
+              <div className="about-icon">
+                {item.icon}
+              </div>
+
+              <h3>
+                {item.title}
+              </h3>
+
+              <p>
+                {item.description}
+              </p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+      {/* ================= SERVICES ================= */}
+
+      <section className="services" id="services">
+
+        <div className="section-heading">
+
+          <span>
+            OUR SERVICES
+          </span>
+
+          <h2>
+            Medical Services We Provide
+          </h2>
+
+          <p>
+            We provide a range of healthcare services designed
+            around the needs of our patients.
+          </p>
+
+        </div>
+
+
+        <div className="service-container">
+
+          <div className="service-card">
+
+            <div className="service-image service-image-1">
+              🩺
+            </div>
+
+            <div className="service-content">
+
+              <h3>
+                General Consultation
+              </h3>
+
+              <p>
+                Get professional medical consultation from
+                experienced healthcare professionals.
+              </p>
+
+              <button className="service-btn">
+                View Details
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div className="service-card">
+
+            <div className="service-image service-image-2">
+              💊
+            </div>
+
+            <div className="service-content">
+
+              <h3>
+                Pharmacy Services
+              </h3>
+
+              <p>
+                Access quality medicines and healthcare products
+                with professional pharmacy support.
+              </p>
+
+              <button className="service-btn">
+                View Details
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div className="service-card">
+
+            <div className="service-image service-image-3">
+              ❤️
+            </div>
+
+            <div className="service-content">
+
+              <h3>
+                Health Checkup
+              </h3>
+
+              <p>
+                Regular health checkups help you understand
+                your health and maintain a healthy lifestyle.
+              </p>
+
+              <button className="service-btn">
+                View Details
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ================= TESTIMONIAL ================= */}
+
+      <section
+        className="testimonial"
+        id="testimonial"
+      >
+
+        <div className="section-heading">
+
+          <span>
+            PATIENT TESTIMONIALS
+          </span>
+
+          <h2>
+            What Our Patients Say
+          </h2>
+
+        </div>
+
+
+        {/* DYNAMIC TESTIMONIALS */}
+
+        <div className="testimonial-container">
+
+          {testimonials.map((testimonial) => (
+
+            <div
+              className="testimonial-card"
+              key={testimonial.id}
+            >
+
+              <div className="quote">
+                "
+              </div>
+
+              <p>
+                {testimonial.message}
+              </p>
+
+
+              <div className="patient">
+
+                <div className="patient-avatar">
+                  {testimonial.initials}
+                </div>
+
+                <div>
+
+                  <h4>
+                    {testimonial.name}
+                  </h4>
+
+                  <span>
+                    {testimonial.role}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+      {/* ================= FOOTER ================= */}
+
+      <footer
+        className="footer"
+        id="contact"
+      >
+
+        <div className="footer-container">
+
+          <div className="footer-about">
+
+            <div className="footer-logo">
+
+              <span>+</span>
+
+              <h2>
+                Royz Medical
+              </h2>
+
+            </div>
+
+            <p>
+              Your trusted partner for quality healthcare
+              and medical services.
+            </p>
+
+          </div>
+
+
+          <div className="footer-links">
+
+            <h3>
+              Quick Links
+            </h3>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#testimonial">
+              Testimonials
+            </a>
+
+          </div>
+
+
+          <div className="footer-contact">
+
+            <h3>
+              Contact Us
+            </h3>
+
+            <p>
+              📍 Kolkata, India
+            </p>
+
+            <p>
+              📞 +91 98765 43210
+            </p>
+
+            <p>
+              ✉ info@royzmedical.com
+            </p>
+
+          </div>
+
+
+          <div className="social">
+
+            <h3>
+              Follow Us
+            </h3>
+
+            <div className="social-icons">
+
+              <a href="#">f</a>
+
+              <a href="#">𝕏</a>
+
+              <a href="#">in</a>
+
+              <a href="#">◎</a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div className="copyright">
+
+          <p>
+            © 2026 Royz Medical. All Rights Reserved.
+          </p>
+
+        </div>
+
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
+
+
+====================================app.css================================
+
+/* ================= GENERAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #222;
+}
+
+.page {
+  width: 100%;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+  height: 80px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: white;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+
+  background: #0b9b8a;
+
+  color: white;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.logo h2 {
+  color: #126b67;
+  font-size: 21px;
+}
+
+.logo p {
+  color: #777;
+  font-size: 10px;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+  display: flex;
+  gap: 30px;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: #333;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+.navigation a:hover {
+  color: #0b9b8a;
+}
+
+
+/* APPOINTMENT BUTTON */
+
+.appointment-btn {
+  border: none;
+
+  background: #0b9b8a;
+  color: white;
+
+  padding: 12px 20px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.appointment-btn:hover {
+  background: #08796d;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 520px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 60px 8%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #e9f8f5 0%,
+      #f4fbfa 55%,
+      #ffffff 100%
+    );
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.small-title {
+  color: #0b9b8a;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-top: 15px;
+
+  font-size: 58px;
+  line-height: 1.1;
+
+  color: #154f4d;
+}
+
+.hero p {
+  margin-top: 20px;
+
+  color: #666;
+
+  font-size: 18px;
+  line-height: 1.7;
+
+  max-width: 570px;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 13px 25px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.primary-btn {
+  border: none;
+
+  background: #0b9b8a;
+  color: white;
+}
+
+.secondary-btn {
+  background: white;
+
+  border: 1px solid #0b9b8a;
+
+  color: #0b9b8a;
+}
+
+
+/* ================= COMMON SECTION ================= */
+
+section {
+  padding: 80px 8%;
+}
+
+.section-heading {
+  text-align: center;
+
+  max-width: 700px;
+
+  margin: 0 auto 50px;
+}
+
+.section-heading span {
+  color: #0b9b8a;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 1px;
+}
+
+.section-heading h2 {
+  margin-top: 10px;
+
+  font-size: 34px;
+
+  color: #154f4d;
+}
+
+.section-heading p {
+  margin-top: 15px;
+
+  color: #666;
+
+  line-height: 1.7;
+}
+
+
+/* ================= ABOUT ================= */
+
+.about {
+  background: #ffffff;
+}
+
+.vision-mission {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 30px;
+
+  max-width: 900px;
+
+  margin: auto;
+}
+
+.about-card {
+  padding: 35px;
+
+  border-radius: 10px;
+
+  background: #f5fbfa;
+
+  border: 1px solid #e1f1ef;
+}
+
+.about-icon {
+  font-size: 35px;
+
+  margin-bottom: 15px;
+}
+
+.about-card h3 {
+  color: #154f4d;
+
+  margin-bottom: 12px;
+
+  font-size: 22px;
+}
+
+.about-card p {
+  color: #666;
+
+  line-height: 1.7;
+}
+
+
+/* ================= SERVICES ================= */
+
+.services {
+  background: #f7faf9;
+}
+
+.service-container {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+}
+
+.service-card {
+  background: white;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.07);
+
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+
+/* SERVICE IMAGE */
+
+.service-image {
+  height: 180px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 70px;
+}
+
+.service-image-1 {
+  background: #e6f7f4;
+}
+
+.service-image-2 {
+  background: #eef5ff;
+}
+
+.service-image-3 {
+  background: #fff1f1;
+}
+
+
+/* SERVICE CONTENT */
+
+.service-content {
+  padding: 25px;
+}
+
+.service-content h3 {
+  color: #154f4d;
+
+  font-size: 21px;
+
+  margin-bottom: 12px;
+}
+
+.service-content p {
+  color: #666;
+
+  line-height: 1.6;
+
+  margin-bottom: 20px;
+}
+
+.service-btn {
+  border: none;
+
+  background: #0b9b8a;
+
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.service-btn:hover {
+  background: #08796d;
+}
+
+
+/* ================= TESTIMONIAL ================= */
+
+.testimonial {
+  background: white;
+}
+
+.testimonial-container {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 30px;
+
+  max-width: 1000px;
+
+  margin: auto;
+}
+
+.testimonial-card {
+  padding: 35px;
+
+  background: #f7faf9;
+
+  border-radius: 10px;
+
+  border: 1px solid #e5eeee;
+}
+
+.quote {
+  font-size: 50px;
+
+  color: #0b9b8a;
+
+  height: 40px;
+}
+
+.testimonial-card > p {
+  margin-top: 15px;
+
+  color: #555;
+
+  line-height: 1.8;
+
+  font-style: italic;
+}
+
+
+/* PATIENT */
+
+.patient {
+  margin-top: 25px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.patient-avatar {
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+
+  background: #0b9b8a;
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+.patient h4 {
+  color: #154f4d;
+}
+
+.patient span {
+  color: #888;
+
+  font-size: 13px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+  background: #123f3d;
+
+  color: white;
+
+  padding: 60px 8% 0;
+}
+
+.footer-container {
+  display: grid;
+
+  grid-template-columns: 2fr 1fr 1.5fr 1fr;
+
+  gap: 40px;
+
+  padding-bottom: 40px;
+}
+
+
+/* FOOTER LOGO */
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 15px;
+}
+
+.footer-logo span {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: #0b9b8a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 25px;
+}
+
+.footer-logo h2 {
+  font-size: 20px;
+}
+
+.footer-about p {
+  color: #c6d8d7;
+
+  line-height: 1.7;
+
+  max-width: 300px;
+}
+
+
+/* FOOTER LINKS */
+
+.footer h3 {
+  margin-bottom: 18px;
+
+  font-size: 17px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.footer-links a {
+  color: #c6d8d7;
+
+  text-decoration: none;
+
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+
+/* CONTACT */
+
+.footer-contact p {
+  color: #c6d8d7;
+
+  font-size: 14px;
+
+  margin-bottom: 10px;
+}
+
+
+/* SOCIAL */
+
+.social-icons {
+  display: flex;
+
+  gap: 10px;
+}
+
+.social-icons a {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: #0b9b8a;
+
+  color: white;
+
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+
+/* COPYRIGHT */
+
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+  padding: 20px 0;
+
+  text-align: center;
+
+  color: #b8cfcd;
+
+  font-size: 13px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .header {
+    padding: 15px 5%;
+
+    height: auto;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+  }
+
+  .navigation {
+    order: 3;
+
+    width: 100%;
+
+    justify-content: center;
+
+    gap: 20px;
+  }
+
+  .service-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 50px 6%;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .vision-mission,
+  .testimonial-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation {
+    flex-wrap: wrap;
+  }
+
+  .appointment-btn {
+    display: none;
+  }
+
+}
