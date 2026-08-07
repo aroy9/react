@@ -1,0 +1,1729 @@
+==========================index.html============================
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="PhoneHub - Online Mobile Phone Ecommerce Platform"
+    />
+
+    <title>PhoneHub | Online Mobile Store</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+======================main-jsx============================
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+import App from "./App";
+
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+===================================App.jsx==========================
+
+import { useState } from "react";
+import Login from "./Login";
+import "./App.css";
+
+function App() {
+  // Login state
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // Cart state
+  const [cart, setCart] = useState([]);
+
+  // Admin settings
+  const [showSettings, setShowSettings] = useState(false);
+
+  // Latest phones
+  const latestPhones = [
+    {
+      id: 1,
+      name: "Galaxy S26 Ultra",
+      price: 129999,
+      image:
+        "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"
+    },
+    {
+      id: 2,
+      name: "iPhone 17 Pro",
+      price: 139999,
+      image:
+        "https://images.unsplash.com/photo-1592286927505-2fd6e5b7a8c6?w=500"
+    },
+    {
+      id: 3,
+      name: "Pixel 10 Pro",
+      price: 99999,
+      image:
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+    },
+    {
+      id: 4,
+      name: "OnePlus 14",
+      price: 74999,
+      image:
+        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+    }
+  ];
+
+  // Popular phones
+  const popularPhones = [
+    {
+      id: 5,
+      name: "iPhone 16",
+      price: 79999,
+      image:
+        "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
+    },
+    {
+      id: 6,
+      name: "Samsung Galaxy S25",
+      price: 89999,
+      image:
+        "https://images.unsplash.com/photo-1610792516307-ea5acd9c3b7f?w=500"
+    },
+    {
+      id: 7,
+      name: "Nothing Phone 3",
+      price: 54999,
+      image:
+        "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=500"
+    },
+    {
+      id: 8,
+      name: "Xiaomi 15 Ultra",
+      price: 69999,
+      image:
+        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+    }
+  ];
+
+  // Login function
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
+
+  // Logout
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setCart([]);
+  };
+
+  // Add phone to cart
+  const addToCart = (phone) => {
+    setCart([...cart, phone]);
+  };
+
+  // Remove phone from cart
+  const removeFromCart = (index) => {
+    const updatedCart = cart.filter((_, i) => i !== index);
+    setCart(updatedCart);
+  };
+
+  // If user is not logged in, display Login component
+  if (!isLoggedIn) {
+    return <Login onLogin={handleLogin} />;
+  }
+
+  return (
+    <div className="app">
+
+      {/* ================= HEADER ================= */}
+
+      <header className="header">
+
+        <div className="logo">
+          <span className="logo-icon">📱</span>
+          Phone<span>Hub</span>
+        </div>
+
+        <nav className="navigation">
+          <a href="#home">Home</a>
+          <a href="#latest">Latest</a>
+          <a href="#popular">Popular</a>
+          <a href="#premium">Premium</a>
+        </nav>
+
+        <div className="header-right">
+
+          <button className="cart-button">
+            🛒 Cart
+            <span className="cart-count">{cart.length}</span>
+          </button>
+
+          <button
+            className="admin-button"
+            onClick={() => setShowSettings(!showSettings)}
+          >
+            ⚙️ Admin
+          </button>
+
+          {showSettings && (
+            <div className="settings-menu">
+
+              <h4>Admin Settings</h4>
+
+              <button>👤 My Profile</button>
+              <button>⚙️ Account Settings</button>
+              <button>📦 Orders</button>
+
+              <button
+                className="logout-button"
+                onClick={handleLogout}
+              >
+                🚪 Logout
+              </button>
+
+            </div>
+          )}
+
+        </div>
+
+      </header>
+
+
+      {/* ================= HERO ================= */}
+
+      <section className="hero" id="home">
+
+        <div className="hero-content">
+
+          <span className="hero-label">
+            NEW ARRIVALS
+          </span>
+
+          <h1>
+            Discover Your
+            <br />
+            Perfect <span>Phone</span>
+          </h1>
+
+          <p>
+            Explore the latest smartphones, powerful performance,
+            stunning cameras and amazing technology.
+          </p>
+
+          <button className="primary-button">
+            Explore Phones →
+          </button>
+
+        </div>
+
+        <div className="hero-phone">
+          📱
+        </div>
+
+      </section>
+
+
+      {/* ================= CART AREA ================= */}
+
+      {cart.length > 0 && (
+        <section className="cart-section">
+
+          <div className="section-title">
+
+            <div>
+              <span className="small-title">
+                YOUR SHOPPING CART
+              </span>
+
+              <h2>
+                Selected Phones
+              </h2>
+            </div>
+
+          </div>
+
+          <div className="cart-items">
+
+            {cart.map((phone, index) => (
+
+              <div className="cart-item" key={index}>
+
+                <span>{phone.name}</span>
+
+                <strong>
+                  ₹{phone.price.toLocaleString("en-IN")}
+                </strong>
+
+                <button
+                  onClick={() => removeFromCart(index)}
+                >
+                  Remove
+                </button>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </section>
+      )}
+
+
+      {/* ================= LATEST LAUNCH ================= */}
+
+      <section className="phone-section" id="latest">
+
+        <div className="section-title">
+
+          <div>
+            <span className="small-title">
+              JUST ARRIVED
+            </span>
+
+            <h2>
+              Latest Launch Phones
+            </h2>
+          </div>
+
+          <button className="view-button">
+            View All →
+          </button>
+
+        </div>
+
+
+        <div className="phone-grid">
+
+          {latestPhones.map((phone) => (
+
+            <div className="phone-card" key={phone.id}>
+
+              <div className="phone-image">
+
+                <img
+                  src={phone.image}
+                  alt={phone.name}
+                />
+
+                <span className="new-badge">
+                  NEW
+                </span>
+
+              </div>
+
+              <div className="phone-info">
+
+                <h3>{phone.name}</h3>
+
+                <p className="phone-description">
+                  Premium smartphone with advanced
+                  performance and camera.
+                </p>
+
+                <div className="phone-bottom">
+
+                  <strong>
+                    ₹{phone.price.toLocaleString("en-IN")}
+                  </strong>
+
+                  <button
+                    className="add-button"
+                    onClick={() => addToCart(phone)}
+                  >
+                    + Add
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+      {/* ================= POPULAR PHONES ================= */}
+
+      <section className="phone-section popular-section" id="popular">
+
+        <div className="section-title">
+
+          <div>
+            <span className="small-title">
+              CUSTOMER FAVORITES
+            </span>
+
+            <h2>
+              Popular Phones
+            </h2>
+          </div>
+
+          <button className="view-button">
+            View All →
+          </button>
+
+        </div>
+
+
+        <div className="phone-grid">
+
+          {popularPhones.map((phone) => (
+
+            <div className="phone-card" key={phone.id}>
+
+              <div className="phone-image">
+
+                <img
+                  src={phone.image}
+                  alt={phone.name}
+                />
+
+                <span className="popular-badge">
+                  POPULAR
+                </span>
+
+              </div>
+
+              <div className="phone-info">
+
+                <h3>{phone.name}</h3>
+
+                <p className="phone-description">
+                  High-performance smartphone designed
+                  for everyday use.
+                </p>
+
+                <div className="phone-bottom">
+
+                  <strong>
+                    ₹{phone.price.toLocaleString("en-IN")}
+                  </strong>
+
+                  <button
+                    className="add-button"
+                    onClick={() => addToCart(phone)}
+                  >
+                    + Add
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+
+      {/* ================= PREMIUM PHONE ================= */}
+
+      <section className="premium-section" id="premium">
+
+        <div className="premium-content">
+
+          <span className="premium-label">
+            LUXURY COLLECTION
+          </span>
+
+          <h2>
+            Experience
+            <br />
+            <span>Premium Technology</span>
+          </h2>
+
+          <p>
+            Step into a new level of smartphone technology.
+            Our premium collection combines exceptional
+            materials, professional cameras and powerful
+            processors for an unmatched experience.
+          </p>
+
+          <div className="premium-features">
+
+            <div>
+              <strong>200MP</strong>
+              <span>Pro Camera</span>
+            </div>
+
+            <div>
+              <strong>1TB</strong>
+              <span>Storage</span>
+            </div>
+
+            <div>
+              <strong>120Hz</strong>
+              <span>Display</span>
+            </div>
+
+          </div>
+
+          <button className="premium-button">
+            Explore Premium Collection →
+          </button>
+
+        </div>
+
+        <div className="premium-phone">
+          📱
+        </div>
+
+      </section>
+
+
+      {/* ================= FOOTER ================= */}
+
+      <footer className="footer">
+
+        <div className="footer-container">
+
+          <div className="footer-column brand-column">
+
+            <div className="logo footer-logo">
+              📱 Phone<span>Hub</span>
+            </div>
+
+            <p>
+              Your trusted destination for the latest
+              smartphones and mobile technology.
+            </p>
+
+          </div>
+
+
+          <div className="footer-column">
+
+            <h4>Quick Navigation</h4>
+
+            <a href="#home">Home</a>
+            <a href="#latest">Latest Phones</a>
+            <a href="#popular">Popular Phones</a>
+            <a href="#premium">Premium Phones</a>
+
+          </div>
+
+
+          <div className="footer-column">
+
+            <h4>Customer Support</h4>
+
+            <a href="#support">Help Center</a>
+            <a href="#orders">My Orders</a>
+            <a href="#shipping">Shipping</a>
+            <a href="#returns">Returns</a>
+
+          </div>
+
+
+          <div className="footer-column">
+
+            <h4>Contact</h4>
+
+            <p>📧 support@phonehub.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 Kolkata, India</p>
+
+          </div>
+
+        </div>
+
+
+        <div className="copyright">
+
+          <p>
+            © 2026 PhoneHub. All Rights Reserved.
+          </p>
+
+          <p>
+            Designed with ❤️ for smartphone lovers.
+          </p>
+
+        </div>
+
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
+
+========================App.css====================
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f8fc;
+  color: #172033;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+  height: 75px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-bottom: 1px solid #e8ebf2;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #172033;
+}
+
+.logo span {
+  color: #4967ff;
+}
+
+.logo-icon {
+  margin-right: 5px;
+}
+
+.navigation {
+  display: flex;
+  gap: 30px;
+}
+
+.navigation a {
+  color: #606b80;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navigation a:hover {
+  color: #4967ff;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.cart-button,
+.admin-button {
+  border: none;
+  background: #f4f6fb;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.cart-count {
+  background: #4967ff;
+  color: white;
+  padding: 3px 7px;
+  border-radius: 20px;
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+
+/* ================= SETTINGS ================= */
+
+.settings-menu {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: 210px;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+  border: 1px solid #eee;
+}
+
+.settings-menu h4 {
+  margin-bottom: 10px;
+}
+
+.settings-menu button {
+  display: block;
+  width: 100%;
+  border: none;
+  background: white;
+  padding: 10px;
+  text-align: left;
+  border-radius: 6px;
+}
+
+.settings-menu button:hover {
+  background: #f3f5ff;
+}
+
+.settings-menu .logout-button {
+  color: #e53935;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 480px;
+  padding: 70px 8%;
+  background: linear-gradient(
+    120deg,
+    #edf2ff,
+    #ffffff
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 580px;
+}
+
+.hero-label,
+.small-title,
+.premium-label {
+  color: #4967ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 58px;
+  line-height: 1.05;
+  margin: 18px 0;
+}
+
+.hero h1 span {
+  color: #4967ff;
+}
+
+.hero p {
+  color: #687286;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.primary-button {
+  margin-top: 28px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #4967ff;
+  color: white;
+  font-weight: 700;
+}
+
+.primary-button:hover {
+  background: #304dd7;
+}
+
+.hero-phone {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #dce4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 180px;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.phone-section,
+.cart-section {
+  padding: 70px 8%;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  margin-top: 8px;
+}
+
+.view-button {
+  border: none;
+  background: transparent;
+  color: #4967ff;
+  font-weight: 700;
+}
+
+
+/* ================= PHONE CARDS ================= */
+
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.phone-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e8ebf2;
+  transition: 0.3s;
+}
+
+.phone-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(35, 48, 80, 0.1);
+}
+
+.phone-image {
+  height: 240px;
+  background: #f1f4fa;
+  position: relative;
+  overflow: hidden;
+}
+
+.phone-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.new-badge,
+.popular-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #4967ff;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.popular-badge {
+  background: #172033;
+}
+
+.phone-info {
+  padding: 20px;
+}
+
+.phone-info h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.phone-description {
+  color: #7a8395;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.phone-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.phone-bottom strong {
+  font-size: 18px;
+}
+
+.add-button {
+  border: none;
+  background: #4967ff;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.add-button:hover {
+  background: #304dd7;
+}
+
+
+/* ================= POPULAR ================= */
+
+.popular-section {
+  background: white;
+}
+
+
+/* ================= CART ================= */
+
+.cart-section {
+  background: #eef2ff;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-item {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item button {
+  border: none;
+  background: #ffe8e8;
+  color: #d83232;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+
+/* ================= PREMIUM ================= */
+
+.premium-section {
+  margin: 70px 8%;
+  padding: 60px;
+  border-radius: 20px;
+  background: #172033;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.premium-content {
+  max-width: 600px;
+}
+
+.premium-section h2 {
+  font-size: 45px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.premium-section h2 span {
+  color: #91a5ff;
+}
+
+.premium-section p {
+  color: #bdc5d5;
+  line-height: 1.7;
+}
+
+.premium-features {
+  display: flex;
+  gap: 50px;
+  margin: 30px 0;
+}
+
+.premium-features div {
+  display: flex;
+  flex-direction: column;
+}
+
+.premium-features strong {
+  font-size: 24px;
+}
+
+.premium-features span {
+  color: #aab2c4;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.premium-button {
+  border: none;
+  padding: 13px 20px;
+  background: white;
+  color: #172033;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.premium-phone {
+  font-size: 190px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+  background: #101827;
+  color: white;
+  padding-top: 60px;
+}
+
+.footer-container {
+  padding: 0 8% 50px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 50px;
+}
+
+.footer-logo {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.brand-column p {
+  color: #aeb7c7;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+}
+
+.footer-column a,
+.footer-column p {
+  color: #aeb7c7;
+  font-size: 14px;
+}
+
+.footer-column a:hover {
+  color: white;
+}
+
+.copyright {
+  border-top: 1px solid #263247;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: #8994a8;
+  font-size: 12px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+  .phone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navigation {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+
+  .hero-phone {
+    width: 260px;
+    height: 260px;
+    font-size: 130px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .header {
+    padding: 0 20px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .admin-button {
+    font-size: 0;
+  }
+
+  .admin-button:first-letter {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding: 50px 25px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-phone {
+    margin-top: 40px;
+  }
+
+  .phone-section,
+  .cart-section {
+    padding: 50px 20px;
+  }
+
+  .phone-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    align-items: start;
+  }
+
+  .premium-section {
+    margin: 30px 20px;
+    padding: 35px 25px;
+    flex-direction: column;
+  }
+
+  .premium-section h2 {
+    font-size: 35px;
+  }
+
+  .premium-phone {
+    font-size: 120px;
+    margin-top: 30px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    padding: 0 25px 40px;
+  }
+
+  .copyright {
+    padding: 20px 25px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+}
+
+=======================index.css====================
+
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+=========================Login.css========================
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: #eef2ff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 600px;
+
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  box-shadow: 0 20px 60px rgba(35, 48, 80, 0.15);
+}
+
+
+/* ================= LEFT ================= */
+
+.login-left {
+  background: #172033;
+  color: white;
+
+  padding: 55px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.login-brand {
+  position: absolute;
+  top: 35px;
+  left: 45px;
+
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.login-brand span {
+  color: #91a5ff;
+}
+
+.login-left h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.login-left p {
+  color: #bbc4d5;
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+.login-phone {
+  font-size: 180px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+
+/* ================= RIGHT ================= */
+
+.login-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 390px;
+}
+
+.login-small-title {
+  color: #4967ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.login-form h2 {
+  font-size: 36px;
+  margin-top: 10px;
+}
+
+.login-subtitle {
+  color: #7a8395;
+  margin: 8px 0 30px;
+}
+
+
+/* ================= FORM ================= */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+
+  border: 1px solid #dfe3eb;
+  border-radius: 8px;
+
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #4967ff;
+  box-shadow: 0 0 0 3px #edf0ff;
+}
+
+
+/* ================= OPTIONS ================= */
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  font-size: 13px;
+}
+
+.remember {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.login-options a {
+  color: #4967ff;
+  font-weight: 600;
+}
+
+
+/* ================= BUTTON ================= */
+
+.login-button {
+  width: 100%;
+
+  border: none;
+  background: #4967ff;
+  color: white;
+
+  padding: 14px;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background: #304dd7;
+}
+
+
+/* ================= ERROR ================= */
+
+.login-error {
+  background: #fff0f0;
+  color: #d83232;
+
+  padding: 12px;
+
+  border-radius: 7px;
+
+  margin-bottom: 15px;
+
+  font-size: 13px;
+}
+
+
+/* ================= DEMO ================= */
+
+.demo-login {
+  background: #f5f7fc;
+  padding: 15px;
+
+  border-radius: 8px;
+
+  margin-top: 25px;
+
+  font-size: 12px;
+
+  color: #697386;
+}
+
+.demo-login strong {
+  display: block;
+  color: #172033;
+  margin-bottom: 7px;
+}
+
+.demo-login p {
+  margin-top: 3px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 750px) {
+
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .login-left {
+    min-height: 280px;
+    padding: 35px;
+  }
+
+  .login-left h1 {
+    font-size: 32px;
+    margin-top: 30px;
+  }
+
+  .login-phone {
+    display: none;
+  }
+
+  .login-right {
+    padding: 40px 25px;
+  }
+
+}
+
+========================================Login.jsx====================================
+
+import { useState } from "react";
+import "./Login.css";
+
+function Login({ onLogin }) {
+
+  const [userId, setUserId] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [error, setError] = useState("");
+
+  const handleSubmit = (event) => {
+
+    event.preventDefault();
+
+    // Demo login credentials
+    if (userId === "admin" && password === "12345") {
+
+      setError("");
+
+      onLogin();
+
+    } else {
+
+      setError(
+        "Invalid User ID or Password"
+      );
+
+    }
+  };
+
+
+  return (
+
+    <div className="login-page">
+
+      <div className="login-container">
+
+        {/* Left side */}
+
+        <div className="login-left">
+
+          <div className="login-brand">
+            📱 Phone<span>Hub</span>
+          </div>
+
+          <h1>
+            Welcome Back!
+          </h1>
+
+          <p>
+            Login to manage your phone shopping
+            dashboard and explore the latest smartphones.
+          </p>
+
+          <div className="login-phone">
+            📱
+          </div>
+
+        </div>
+
+
+        {/* Right side */}
+
+        <div className="login-right">
+
+          <div className="login-form">
+
+            <span className="login-small-title">
+              ADMIN LOGIN
+            </span>
+
+            <h2>
+              Sign In
+            </h2>
+
+            <p className="login-subtitle">
+              Enter your credentials to continue
+            </p>
+
+
+            <form onSubmit={handleSubmit}>
+
+              {/* User ID */}
+
+              <div className="form-group">
+
+                <label>
+                  User ID
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter User ID"
+                  value={userId}
+                  onChange={(e) =>
+                    setUserId(e.target.value)
+                  }
+                  required
+                />
+
+              </div>
+
+
+              {/* Password */}
+
+              <div className="form-group">
+
+                <label>
+                  Password
+                </label>
+
+                <input
+                  type="password"
+                  placeholder="Enter Password"
+                  value={password}
+                  onChange={(e) =>
+                    setPassword(e.target.value)
+                  }
+                  required
+                />
+
+              </div>
+
+
+              {/* Error */}
+
+              {error && (
+                <div className="login-error">
+                  ⚠️ {error}
+                </div>
+              )}
+
+
+              {/* Remember */}
+
+              <div className="login-options">
+
+                <label className="remember">
+
+                  <input
+                    type="checkbox"
+                  />
+
+                  Remember me
+
+                </label>
+
+                <a href="#forgot">
+                  Forgot Password?
+                </a>
+
+              </div>
+
+
+              {/* Login */}
+
+              <button
+                type="submit"
+                className="login-button"
+              >
+                Login →
+              </button>
+
+            </form>
+
+
+            {/* Demo credentials */}
+
+            <div className="demo-login">
+
+              <strong>
+                Demo Login
+              </strong>
+
+              <p>
+                User ID: <b>admin</b>
+              </p>
+
+              <p>
+                Password: <b>12345</b>
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  );
+}
+
+export default Login;
